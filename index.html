@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CryptoStego</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+</head>
+<body>
+<h1>CryptoStego (Safe Web Steganography)</h1>
+
+<div class="section">
+    <h2>Hide Message</h2>
+    <input type="file" id="cover" accept="image/*"><br><br>
+    <textarea id="msg" placeholder="Enter message"></textarea><br>
+    <button onclick="encode()">Encode</button>
+    <a id="downloadLink" style="display:none;">Download Stego Image</a>
+</div>
+
+<div class="section">
+    <h2>Extract Message</h2>
+    <input type="file" id="stego" accept="image/*"><br><br>
+    <button onclick="decode()">Decode</button>
+    <p id="output"></p>
+</div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+</body>
+</html>
